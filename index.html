@@ -55,7 +55,7 @@
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.035;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
   .wrap{width:100%;max-width:1040px;margin:0 auto;padding-inline:var(--pad)}
-  img{max-width:100%;height:auto}
+  img{max-width:100%;height:auto;-webkit-user-drag:none}
 
   /* ---- шапка з ключовим артом ---- */
   header{position:relative;isolation:isolate;min-height:min(86svh,760px);
@@ -66,7 +66,7 @@
   header::before{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(to bottom,rgba(13,14,18,.58) 0%,rgba(13,14,18,.42) 34%,
                rgba(13,14,18,.86) 76%,var(--ink) 100%)}
-  .kanji{font-size:clamp(50px,15vw,80px);line-height:1;color:var(--amber);letter-spacing:.12em;
+  .kanji{-webkit-user-select:none;user-select:none;font-size:clamp(50px,15vw,80px);line-height:1;color:var(--amber);letter-spacing:.12em;
          margin:0 0 10px;text-shadow:0 4px 34px rgba(0,0,0,.85)}
   h1{font-size:clamp(20px,6vw,30px);letter-spacing:.34em;margin:0 0 clamp(18px,5vw,26px);
      font-weight:400;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.8)}
@@ -79,6 +79,7 @@
   .stores{margin-top:clamp(30px,8vw,46px)}
   /* кнопки — справжні сувої з гри */
   .store{position:relative;display:flex;flex-direction:column;align-items:center;
+         -webkit-user-select:none;user-select:none;
          justify-content:center;width:min(270px,76vw);aspect-ratio:560/148;
          background:url("img/btn.webp") center/100% 100% no-repeat;
          color:#4a3824;text-decoration:none;line-height:1.25;
@@ -100,23 +101,27 @@
   h2::after{content:"";display:block;width:26px;height:1px;background:var(--amber);
             opacity:.5;margin:14px auto 0}
 
-  .car{position:relative}
-  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
-         margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 20px;
-         scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
-  .shots::-webkit-scrollbar{display:none}
-  .shots.drag{cursor:grabbing;scroll-snap-type:none}
-  .shot{position:relative;flex:0 0 86%;max-width:760px;scroll-snap-align:center;
-        border:1px solid var(--line);border-radius:12px;overflow:hidden;
-        box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .car{position:relative;overflow:hidden;border-radius:12px;
+       box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .shots{display:flex;touch-action:pan-y;-webkit-user-select:none;user-select:none;
+         transition:transform .55s cubic-bezier(.2,.7,.25,1);will-change:transform}
+  .shots.grab{transition:none}
+  .shot{flex:0 0 100%;position:relative;margin:0}
   .shot img{width:100%;display:block;aspect-ratio:1200/553;object-fit:cover}
   .shot span{position:absolute;left:16px;bottom:14px;font-size:clamp(12px,3.4vw,14px);
              letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 12px #000}
-  .dots{display:flex;gap:10px;justify-content:center;margin-top:4px}
+  .dots{display:flex;gap:10px;justify-content:center;margin-top:18px}
   .dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;
           transition:background .25s}
   .dots i.on{background:var(--amber)}
-  .arr{display:none}
+  .arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;
+       border-radius:50%;border:1px solid rgba(232,163,61,.4);background:rgba(13,14,18,.72);
+       color:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center;
+       font-size:17px;z-index:2;padding:0;backdrop-filter:blur(4px);
+       transition:background .2s,border-color .2s,opacity .2s}
+  .arr:hover{background:#1b1e26;border-color:var(--amber)}
+  .arr[disabled]{opacity:.25;cursor:default}
+  .arr.l{left:10px} .arr.r{right:10px}
 
   .cls{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(26px,7vw,34px) 18px;text-align:center}
   .cls figure{margin:0}
@@ -146,14 +151,7 @@
   @media (min-width:560px){ :root{--pad:24px} .cls{grid-template-columns:repeat(3,1fr)} }
   @media (min-width:860px){
     .cls{grid-template-columns:repeat(6,1fr)}
-    .shot{flex-basis:82%}
-    .store{flex:0 0 auto}
-    .arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
-         border:1px solid var(--line);background:rgba(13,14,18,.8);color:var(--paper);cursor:pointer;
-         display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2;
-         transition:background .2s,border-color .2s}
-    .arr:hover{background:#1b1e26;border-color:var(--amber)}
-    .arr.l{left:-8px} .arr.r{right:-8px}
+    .arr.l{left:14px} .arr.r{right:14px}
   }
   @media (prefers-reduced-motion:reduce){
     *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
@@ -226,30 +224,64 @@
     rv.forEach(function(n){ io.observe(n) });
   } else rv.forEach(function(n){ n.classList.add('in') });
 
-  /* карусель */
+  /* карусель: лише transform, прокрутку сторінки не чіпає */
   var box=document.getElementById('shots'); if(!box) return;
   var dots=[].slice.call(document.querySelectorAll('#dots i'));
   var cards=[].slice.call(box.querySelectorAll('.shot'));
-  function step(){ return cards[0] ? cards[0].offsetWidth+14 : box.clientWidth }
-  function mark(){ var k=Math.round(box.scrollLeft/step());
-    k=Math.max(0,Math.min(dots.length-1,k));
-    dots.forEach(function(d,i){ d.classList.toggle('on',i===k) }) }
-  function snap(){ box.scrollTo({left:Math.round(box.scrollLeft/step())*step(),behavior:'smooth'}) }
-  box.addEventListener('scroll',mark,{passive:true});
   var l=document.querySelector('.arr.l'), r=document.querySelector('.arr.r');
-  if(l) l.onclick=function(){ box.scrollBy({left:-step(),behavior:'smooth'}) };
-  if(r) r.onclick=function(){ box.scrollBy({left:step(),behavior:'smooth'}) };
-  dots.forEach(function(d,i){ d.onclick=function(){ box.scrollTo({left:i*step(),behavior:'smooth'}) } });
-  var down=false,x0=0,s0=0;
-  box.addEventListener('mousedown',function(e){ down=true;x0=e.pageX;s0=box.scrollLeft;
-    box.classList.add('drag');e.preventDefault() });
-  window.addEventListener('mousemove',function(e){ if(down) box.scrollLeft=s0-(e.pageX-x0) });
-  window.addEventListener('mouseup',function(){ if(!down)return; down=false;
-    box.classList.remove('drag'); snap() });
-  box.addEventListener('wheel',function(e){
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY) return;
-    e.preventDefault(); box.scrollLeft+=e.deltaY;
-    clearTimeout(box._t); box._t=setTimeout(snap,120); },{passive:false});
+  var i=0, n=cards.length;
+
+  function show(k,instant){
+    i=Math.max(0,Math.min(n-1,k));
+    box.classList.toggle('grab',!!instant);
+    box.style.transform='translateX('+(-i*100)+'%)';
+    if(instant) box.offsetHeight, box.classList.remove('grab');
+    dots.forEach(function(d,j){ d.classList.toggle('on',j===i) });
+    if(l) l.disabled = i===0;
+    if(r) r.disabled = i===n-1;
+  }
+  show(0,true);
+
+  if(l) l.onclick=function(){ show(i-1) };
+  if(r) r.onclick=function(){ show(i+1) };
+  dots.forEach(function(d,j){ d.onclick=function(){ show(j) } });
+
+  /* свайп і перетягування: забираємо лише горизонтальний жест */
+  var x0=0,y0=0,dx=0,axis='',id=null;
+  box.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    id=e.pointerId; x0=e.clientX; y0=e.clientY; dx=0; axis='';
+    box.classList.add('grab');
+  });
+  box.addEventListener('pointermove',function(e){
+    if(e.pointerId!==id) return;
+    var mx=e.clientX-x0, my=e.clientY-y0;
+    if(!axis){
+      if(Math.abs(mx)<6 && Math.abs(my)<6) return;
+      axis = Math.abs(mx)>Math.abs(my) ? 'x' : 'y';
+      if(axis==='x' && box.setPointerCapture) box.setPointerCapture(id);
+      if(axis==='y'){ box.classList.remove('grab'); id=null; return }   /* сторінка гортається далі */
+    }
+    dx=mx;
+    var w=box.clientWidth||1, edge=(i===0&&dx>0)||(i===n-1&&dx<0);
+    box.style.transform='translateX('+(-i*100 + (dx/w)*100*(edge?.32:1))+'%)';
+  });
+  function release(e){
+    if(id===null || (e && e.pointerId!==id)) return;
+    id=null; box.classList.remove('grab');
+    var w=box.clientWidth||1;
+    show(Math.abs(dx)>w*.16 ? i+(dx<0?1:-1) : i);
+    dx=0;
+  }
+  box.addEventListener('pointerup',release);
+  box.addEventListener('pointercancel',release);
+
+  /* клавіші, коли фокус у каруселі */
+  document.querySelector('.car').addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft') show(i-1);
+    else if(e.key==='ArrowRight') show(i+1);
+  });
+  window.addEventListener('resize',function(){ show(i,true) });
 })();
 </script>
 </body>
