@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e12">
+
+<title>Hyakki — мобільна RPG про ніч, яка не скінчилася</title>
+<meta name="description" content="Ніч, що мала минути до ранку, стоїть над долиною третій день. Мобільна RPG у фентезійній Японії: шість шляхів, три місцевості, сто духів нічної ходи. Скоро в Google Play та App Store.">
+<meta name="keywords" content="Hyakki, 百鬼, мобільна RPG, японське фентезі, ёкаї, hyakki yako, mobile RPG, Japanese fantasy, yokai">
+<meta name="author" content="Hyakki">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://hyakkiplay.com/">
+
+<meta property="og:url" content="https://hyakkiplay.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hyakki">
+<meta property="og:title" content="Hyakki — ніч, яка не скінчилася">
+<meta property="og:description" content="Мобільна RPG у фентезійній Японії: шість шляхів, три місцевості, сто духів нічної ходи.">
+<meta property="og:image" content="https://hyakkiplay.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Нічні гори Hyakki під повним місяцем">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hyakki — ніч, яка не скінчилася">
+<meta name="twitter:description" content="Мобільна RPG у фентезійній Японії: шість шляхів, три місцевості, сто духів нічної ходи.">
+<meta name="twitter:image" content="https://hyakkiplay.com/img/og.jpg">
+
+<link rel="preload" as="image" href="img/loc_grove.jpg" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0e12'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23e8a33d' font-family='serif'%3E%E7%99%BE%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Hyakki","alternateName":"百鬼",
+"description":"Мобільна RPG у фентезійній Японії: шість шляхів, три місцевості, сто духів нічної ходи.",
+"genre":["Role-playing game","Action RPG"],
+"gamePlatform":["Android","iOS"],
+"applicationCategory":"Game","operatingSystem":"Android, iOS",
+"inLanguage":["uk","en"],"image":"https://hyakkiplay.com/img/og.jpg","url":"https://hyakkiplay.com/",
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}}
+</script>
+
+<style>
+  :root{ --ink:#0d0e12; --paper:#e8e3d8; --dim:#9a9486; --amber:#e8a33d; --line:#272932;
+         --pad:20px; --gap:clamp(56px,11vw,112px) }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--paper);
+       font:16px/1.7 "Hiragino Mincho ProN",Georgia,"Times New Roman",serif;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{width:100%;max-width:1040px;margin:0 auto;padding-inline:var(--pad)}
+  img{max-width:100%;height:auto}
+
+  header{padding:clamp(64px,16vw,124px) 0 var(--gap);text-align:center}
+  .kanji{font-size:clamp(56px,17vw,88px);line-height:1;color:var(--amber);letter-spacing:.12em;margin:0 0 12px}
+  h1{font-size:clamp(20px,6vw,30px);letter-spacing:.34em;margin:0 0 clamp(20px,6vw,28px);
+     font-weight:400;text-transform:uppercase}
+  .lede{font-size:clamp(17px,4.6vw,21px);max-width:620px;margin:0 auto 12px}
+  .lede-en{font-size:clamp(13px,3.4vw,15px);color:var(--dim);font-style:italic;max-width:620px;margin:0 auto}
+
+  .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:clamp(34px,9vw,54px)}
+  .store{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;
+         border:1px solid var(--line);border-radius:10px;color:var(--dim);text-decoration:none;
+         background:#14161c;font-size:15px;flex:1 1 auto;max-width:280px;justify-content:center}
+  .store b{color:var(--paper);font-weight:400}
+  .store small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .soon{font-size:11px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;
+        padding:2px 7px;letter-spacing:.08em;opacity:.85;font-style:normal}
+
+  section{padding:var(--gap) 0;border-top:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);
+     font-weight:400;margin:0 0 clamp(28px,7vw,46px);text-align:center}
+
+  .car{position:relative}
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+         margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 20px;
+         scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+  .shots::-webkit-scrollbar{display:none}
+  .shots.drag{cursor:grabbing;scroll-snap-type:none}
+  .shot{position:relative;flex:0 0 86%;max-width:760px;scroll-snap-align:center;
+        border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shot img{width:100%;display:block}
+  .shot span{position:absolute;left:16px;bottom:14px;font-size:clamp(12px,3.4vw,14px);
+             letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+  .dots{display:flex;gap:10px;justify-content:center;margin-top:4px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;
+          transition:background .25s}
+  .dots i.on{background:var(--amber)}
+  .arr{display:none}
+
+  .cls{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(26px,7vw,34px) 18px;text-align:center}
+  .cls img{width:100%;max-width:132px;aspect-ratio:1;object-fit:cover;border-radius:50%;
+           border:1px solid var(--line);margin:0 auto 12px;display:block}
+  .cls figcaption{font-size:clamp(13px,3.6vw,15px)}
+  .cls em{display:block;font-size:11px;color:var(--dim);font-style:normal;letter-spacing:.08em;margin-top:2px}
+
+  footer{padding:var(--gap) 0 clamp(56px,14vw,96px);text-align:center;color:var(--dim);
+         font-size:13px;border-top:1px solid var(--line)}
+  footer p{margin:0 0 10px}
+
+  @media (min-width:560px){ :root{--pad:24px} .cls{grid-template-columns:repeat(3,1fr)} }
+  @media (min-width:860px){
+    .cls{grid-template-columns:repeat(6,1fr)}
+    .shot{flex-basis:82%}
+    .store{flex:0 0 auto}
+    .arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+         border:1px solid var(--line);background:rgba(13,14,18,.8);color:var(--paper);cursor:pointer;
+         display:flex;align-items:center;justify-content:center;font-size:18px;z-index:2;
+         transition:background .2s,border-color .2s}
+    .arr:hover{background:#1b1e26;border-color:var(--amber)}
+    .arr.l{left:-8px} .arr.r{right:-8px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important;transition:none!important} }
+</style>
+</head>
+<body>
+<main>
+<header class="wrap">
+  <div class="kanji" aria-hidden="true">百鬼</div>
+  <h1>Hyakki</h1>
+  <p class="lede">Ніч, що мала минути до ранку, стоїть над долиною третій день.</p>
+  <p class="lede-en" lang="en">The night that should have passed by morning has stood over the valley for three days.</p>
+  <nav class="stores" aria-label="Магазини застосунків">
+    <a class="store" href="#" aria-disabled="true"><span><small>Завантажити в</small><b>Google Play</b></span> <i class="soon">скоро</i></a>
+    <a class="store" href="#" aria-disabled="true"><span><small>Завантажити в</small><b>App Store</b></span> <i class="soon">скоро</i></a>
+  </nav>
+</header>
+
+<section class="wrap" aria-labelledby="loc">
+  <h2 id="loc">Три місцевості</h2>
+  <div class="car">
+    <button class="arr l" type="button" aria-label="Попередня">&#10094;</button>
+    <button class="arr r" type="button" aria-label="Наступна">&#10095;</button>
+    <div class="shots" id="shots">
+      <figure class="shot"><img src="img/loc_grove.jpg" width="1200" height="553" alt="Тихий гай: село серед дерев уночі" loading="eager" decoding="async"><span>Тихий гай</span></figure>
+      <figure class="shot"><img src="img/loc_forest.jpg" width="1200" height="553" alt="Ліс зі святилищем" loading="lazy" decoding="async"><span>Ліс</span></figure>
+      <figure class="shot"><img src="img/loc_mount.jpg" width="1200" height="584" alt="Гірський перевал під місяцем" loading="lazy" decoding="async"><span>Перевал</span></figure>
+    </div>
+  </div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+
+<section class="wrap" aria-labelledby="cls">
+  <h2 id="cls">Шість шляхів</h2>
+  <div class="cls">
+    <figure><img src="img/cls_warrior.webp" width="192" height="192" alt="Самурай" loading="lazy"><figcaption>Самурай<em lang="en">Samurai</em></figcaption></figure>
+    <figure><img src="img/cls_assassin.webp" width="192" height="192" alt="Ніндзя" loading="lazy"><figcaption>Ніндзя<em lang="en">Ninja</em></figcaption></figure>
+    <figure><img src="img/cls_archer.webp" width="192" height="192" alt="Лучник кюдо" loading="lazy"><figcaption>Лучник кюдо<em lang="en">Kyudo</em></figcaption></figure>
+    <figure><img src="img/cls_mage.webp" width="192" height="192" alt="Оммьоджі" loading="lazy"><figcaption>Оммьоджі<em lang="en">Onmyoji</em></figcaption></figure>
+    <figure><img src="img/cls_nuker.webp" width="192" height="192" alt="Ямабусі" loading="lazy"><figcaption>Ямабусі<em lang="en">Yamabushi</em></figcaption></figure>
+    <figure><img src="img/cls_bard.webp" width="192" height="192" alt="Міко" loading="lazy"><figcaption>Міко<em lang="en">Miko</em></figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>Раз на рік, найкоротшої ночі, старою дорогою проходить сто духів.</p>
+  <p style="opacity:.6">© 2026 Hyakki</p>
+</footer>
+
+<script>
+(function(){
+  var box=document.getElementById('shots'); if(!box) return;
+  var dots=[].slice.call(document.querySelectorAll('#dots i'));
+  var cards=[].slice.call(box.querySelectorAll('.shot'));
+  function step(){ return cards[0] ? cards[0].offsetWidth+14 : box.clientWidth }
+  function mark(){ var k=Math.round(box.scrollLeft/step());
+    k=Math.max(0,Math.min(dots.length-1,k));
+    dots.forEach(function(d,i){ d.classList.toggle('on',i===k) }) }
+  function snap(){ box.scrollTo({left:Math.round(box.scrollLeft/step())*step(),behavior:'smooth'}) }
+  box.addEventListener('scroll',mark,{passive:true});
+  var l=document.querySelector('.arr.l'), r=document.querySelector('.arr.r');
+  if(l) l.onclick=function(){ box.scrollBy({left:-step(),behavior:'smooth'}) };
+  if(r) r.onclick=function(){ box.scrollBy({left:step(),behavior:'smooth'}) };
+  dots.forEach(function(d,i){ d.onclick=function(){ box.scrollTo({left:i*step(),behavior:'smooth'}) } });
+  var down=false,x0=0,s0=0;
+  box.addEventListener('mousedown',function(e){ down=true;x0=e.pageX;s0=box.scrollLeft;
+    box.classList.add('drag');e.preventDefault() });
+  window.addEventListener('mousemove',function(e){ if(down) box.scrollLeft=s0-(e.pageX-x0) });
+  window.addEventListener('mouseup',function(){ if(!down)return; down=false;
+    box.classList.remove('drag'); snap() });
+  box.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY) return;
+    e.preventDefault(); box.scrollLeft+=e.deltaY;
+    clearTimeout(box._t); box._t=setTimeout(snap,120); },{passive:false});
+})();
+</script>
+</body>
+</html>
