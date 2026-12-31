@@ -49,7 +49,7 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--ink);color:var(--paper);
-       font:16px/1.7 "Hiragino Mincho ProN",Georgia,"Times New Roman",serif;
+       font:16px/1.7 Georgia,"Times New Roman","Noto Serif",serif;
        -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
   /* ледь помітне зерно на тлі, щоб площина не була мертвою */
   body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.035;
@@ -66,7 +66,8 @@
   header::before{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(to bottom,rgba(13,14,18,.58) 0%,rgba(13,14,18,.42) 34%,
                rgba(13,14,18,.86) 76%,var(--ink) 100%)}
-  .kanji{-webkit-user-select:none;user-select:none;font-size:clamp(50px,15vw,80px);line-height:1;color:var(--amber);letter-spacing:.12em;
+  .kanji{-webkit-user-select:none;user-select:none;font-size:clamp(50px,15vw,80px);
+         font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:1;color:var(--amber);letter-spacing:.12em;
          margin:0 0 10px;text-shadow:0 4px 34px rgba(0,0,0,.85)}
   h1{font-size:clamp(20px,6vw,30px);letter-spacing:.34em;margin:0 0 clamp(18px,5vw,26px);
      font-weight:400;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.8)}
