@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Мобільна RPG у фентезійній Японії: шість шляхів, три місцевості, сто духів нічної ходи.">
 <meta name="twitter:image" content="https://hyakkiplay.com/img/og.jpg">
 
-<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero_sm.webp 960w, img/hero.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero_sm.webp 960w, img/hero_md.webp 1400w, img/hero.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0e12'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23e8a33d' font-family='serif'%3E%E7%99%BE%3C/text%3E%3C/svg%3E">
 
 <script type="application/ld+json">
@@ -163,11 +163,10 @@
 <main>
 <header>
   <div class="hero">
-    <picture>
-      <source media="(max-width:700px)" srcset="img/hero_sm.webp" width="960" height="412">
-      <img src="img/hero.webp" width="1920" height="825" fetchpriority="high" decoding="async"
-           alt="Самурай під ториями дивиться на ходу духів із ліхтарями в нічних горах">
-    </picture>
+    <img src="img/hero.webp"
+         srcset="img/hero_sm.webp 960w, img/hero_md.webp 1400w, img/hero.webp 1920w"
+         sizes="100vw" width="1920" height="825" fetchpriority="high" decoding="async"
+         alt="Самурай під ториями дивиться на ходу духів із ліхтарями в нічних горах">
   </div>
   <div class="wrap">
     <div class="kanji" aria-hidden="true">百鬼</div>
@@ -188,8 +187,8 @@
     <button class="arr l" type="button" aria-label="Попередня">&#10094;</button>
     <button class="arr r" type="button" aria-label="Наступна">&#10095;</button>
     <div class="shots" id="shots">
-      <figure class="shot"><img src="img/loc_grove.webp" width="1200" height="553" alt="Тихий гай: тория над стежкою серед кленів" loading="lazy" decoding="async"><span>Тихий гай</span></figure>
-      <figure class="shot"><img src="img/loc_forest.webp" width="1200" height="553" alt="Ліс окамі: святилище біля лісової дороги" loading="lazy" decoding="async"><span>Ліс окамі</span></figure>
+      <figure class="shot"><img src="img/loc_grove.webp" srcset="img/loc_grove_640.webp 640w, img/loc_grove.webp 1200w" sizes="(min-width:1088px) 992px, calc(100vw - 48px)" width="1200" height="553" alt="Тихий гай: тория над стежкою серед кленів" loading="lazy" decoding="async"><span>Тихий гай</span></figure>
+      <figure class="shot"><img src="img/loc_forest.webp" srcset="img/loc_forest_640.webp 640w, img/loc_forest.webp 1200w" sizes="(min-width:1088px) 992px, calc(100vw - 48px)" width="1200" height="553" alt="Ліс окамі: святилище біля лісової дороги" loading="lazy" decoding="async"><span>Ліс окамі</span></figure>
     </div>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i></div>
@@ -198,12 +197,12 @@
 <section class="wrap rv" aria-labelledby="cls">
   <h2 id="cls">Шість шляхів</h2>
   <div class="cls">
-    <figure><img src="img/cls_warrior.webp" width="192" height="192" alt="Самурай" loading="lazy" decoding="async"><figcaption>Самурай<em lang="en">Samurai</em></figcaption></figure>
-    <figure><img src="img/cls_assassin.webp" width="192" height="192" alt="Ніндзя" loading="lazy" decoding="async"><figcaption>Ніндзя<em lang="en">Ninja</em></figcaption></figure>
-    <figure><img src="img/cls_archer.webp" width="192" height="192" alt="Лучник кюдо" loading="lazy" decoding="async"><figcaption>Лучник кюдо<em lang="en">Kyudo</em></figcaption></figure>
-    <figure><img src="img/cls_mage.webp" width="192" height="192" alt="Оммьоджі" loading="lazy" decoding="async"><figcaption>Оммьоджі<em lang="en">Onmyoji</em></figcaption></figure>
-    <figure><img src="img/cls_nuker.webp" width="192" height="192" alt="Ямабусі" loading="lazy" decoding="async"><figcaption>Ямабусі<em lang="en">Yamabushi</em></figcaption></figure>
-    <figure><img src="img/cls_bard.webp" width="192" height="192" alt="Міко" loading="lazy" decoding="async"><figcaption>Міко<em lang="en">Miko</em></figcaption></figure>
+    <figure><img src="img/cls_warrior.webp" width="264" height="264" alt="Самурай" loading="lazy" decoding="async"><figcaption>Самурай<em lang="en">Samurai</em></figcaption></figure>
+    <figure><img src="img/cls_assassin.webp" width="264" height="264" alt="Ніндзя" loading="lazy" decoding="async"><figcaption>Ніндзя<em lang="en">Ninja</em></figcaption></figure>
+    <figure><img src="img/cls_archer.webp" width="264" height="264" alt="Лучник кюдо" loading="lazy" decoding="async"><figcaption>Лучник кюдо<em lang="en">Kyudo</em></figcaption></figure>
+    <figure><img src="img/cls_mage.webp" width="264" height="264" alt="Оммьоджі" loading="lazy" decoding="async"><figcaption>Оммьоджі<em lang="en">Onmyoji</em></figcaption></figure>
+    <figure><img src="img/cls_nuker.webp" width="264" height="264" alt="Ямабусі" loading="lazy" decoding="async"><figcaption>Ямабусі<em lang="en">Yamabushi</em></figcaption></figure>
+    <figure><img src="img/cls_bard.webp" width="264" height="264" alt="Міко" loading="lazy" decoding="async"><figcaption>Міко<em lang="en">Miko</em></figcaption></figure>
   </div>
 </section>
 </main>
