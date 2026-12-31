@@ -2,6 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0e12">
 
@@ -20,7 +21,7 @@
 <meta property="og:image" content="https://hyakkiplay.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Нічні гори Hyakki під повним місяцем">
+<meta property="og:image:alt" content="Самурай під ториями дивиться на ходу духів у нічних горах">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:locale:alternate" content="en_US">
 
@@ -29,7 +30,7 @@
 <meta name="twitter:description" content="Мобільна RPG у фентезійній Японії: шість шляхів, три місцевості, сто духів нічної ходи.">
 <meta name="twitter:image" content="https://hyakkiplay.com/img/og.jpg">
 
-<link rel="preload" as="image" href="img/loc_grove.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero_sm.webp 960w, img/hero.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0e12'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23e8a33d' font-family='serif'%3E%E7%99%BE%3C/text%3E%3C/svg%3E">
 
 <script type="application/ld+json">
@@ -43,35 +44,61 @@
 </script>
 
 <style>
-  :root{ --ink:#0d0e12; --paper:#e8e3d8; --dim:#9a9486; --amber:#e8a33d; --line:#272932;
+  :root{ --ink:#0d0e12; --paper:#e8e3d8; --dim:#a9a396; --amber:#e8a33d; --line:#272932;
          --pad:20px; --gap:clamp(56px,11vw,112px) }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--ink);color:var(--paper);
        font:16px/1.7 "Hiragino Mincho ProN",Georgia,"Times New Roman",serif;
-       -webkit-font-smoothing:antialiased;overflow-x:hidden}
+       -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+  /* ледь помітне зерно на тлі, щоб площина не була мертвою */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
   .wrap{width:100%;max-width:1040px;margin:0 auto;padding-inline:var(--pad)}
   img{max-width:100%;height:auto}
 
-  header{padding:clamp(64px,16vw,124px) 0 var(--gap);text-align:center}
-  .kanji{font-size:clamp(56px,17vw,88px);line-height:1;color:var(--amber);letter-spacing:.12em;margin:0 0 12px}
-  h1{font-size:clamp(20px,6vw,30px);letter-spacing:.34em;margin:0 0 clamp(20px,6vw,28px);
-     font-weight:400;text-transform:uppercase}
-  .lede{font-size:clamp(17px,4.6vw,21px);max-width:620px;margin:0 auto 12px}
-  .lede-en{font-size:clamp(13px,3.4vw,15px);color:var(--dim);font-style:italic;max-width:620px;margin:0 auto}
+  /* ---- шапка з ключовим артом ---- */
+  header{position:relative;isolation:isolate;min-height:min(86svh,760px);
+         display:flex;align-items:center;text-align:center;
+         padding:clamp(76px,17vw,120px) 0 clamp(52px,12vw,88px)}
+  .hero{position:absolute;inset:0;z-index:-2;overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:58% 46%}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(to bottom,rgba(13,14,18,.58) 0%,rgba(13,14,18,.42) 34%,
+               rgba(13,14,18,.86) 76%,var(--ink) 100%)}
+  .kanji{font-size:clamp(50px,15vw,80px);line-height:1;color:var(--amber);letter-spacing:.12em;
+         margin:0 0 10px;text-shadow:0 4px 34px rgba(0,0,0,.85)}
+  h1{font-size:clamp(20px,6vw,30px);letter-spacing:.34em;margin:0 0 clamp(18px,5vw,26px);
+     font-weight:400;text-transform:uppercase;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+  .lede{font-size:clamp(17px,4.6vw,21px);max-width:620px;margin:0 auto 12px;
+        text-shadow:0 2px 16px rgba(0,0,0,.85)}
+  .lede-en{font-size:clamp(13px,3.4vw,15px);color:#c3bdb0;font-style:italic;max-width:620px;
+           margin:0 auto;text-shadow:0 2px 14px rgba(0,0,0,.85)}
 
-  .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:clamp(34px,9vw,54px)}
-  .store{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;
-         border:1px solid var(--line);border-radius:10px;color:var(--dim);text-decoration:none;
-         background:#14161c;font-size:15px;flex:1 1 auto;max-width:280px;justify-content:center}
-  .store b{color:var(--paper);font-weight:400}
-  .store small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-  .soon{font-size:11px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;
-        padding:2px 7px;letter-spacing:.08em;opacity:.85;font-style:normal}
+  .stores{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:clamp(30px,8vw,46px)}
+  .stores{margin-top:clamp(30px,8vw,46px)}
+  /* кнопки — справжні сувої з гри */
+  .store{position:relative;display:flex;flex-direction:column;align-items:center;
+         justify-content:center;width:min(270px,76vw);aspect-ratio:560/148;
+         background:url("img/btn.webp") center/100% 100% no-repeat;
+         color:#4a3824;text-decoration:none;line-height:1.25;
+         filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+  .store b{font-size:clamp(15px,4vw,17px);font-weight:400;letter-spacing:.02em;color:#3a2a17}
+  .store small{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8a6b43;
+               margin-bottom:1px}
+  .soonline{margin:clamp(16px,4vw,20px) 0 0;font-size:12px;letter-spacing:.22em;
+            text-transform:uppercase;color:var(--dim);text-align:center;
+            text-shadow:0 2px 12px rgba(0,0,0,.9)}
 
-  section{padding:var(--gap) 0;border-top:1px solid var(--line)}
+  /* ---- секції ---- */
+  section{padding:var(--gap) 0;position:relative}
+  section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:min(100% - var(--pad)*2,1040px);height:1px;
+    background:linear-gradient(to right,transparent,var(--line) 22%,var(--line) 78%,transparent)}
   h2{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);
      font-weight:400;margin:0 0 clamp(28px,7vw,46px);text-align:center}
+  h2::after{content:"";display:block;width:26px;height:1px;background:var(--amber);
+            opacity:.5;margin:14px auto 0}
 
   .car{position:relative}
   .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
@@ -80,8 +107,9 @@
   .shots::-webkit-scrollbar{display:none}
   .shots.drag{cursor:grabbing;scroll-snap-type:none}
   .shot{position:relative;flex:0 0 86%;max-width:760px;scroll-snap-align:center;
-        border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .shot img{width:100%;display:block}
+        border:1px solid var(--line);border-radius:12px;overflow:hidden;
+        box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .shot img{width:100%;display:block;aspect-ratio:1200/553;object-fit:cover}
   .shot span{position:absolute;left:16px;bottom:14px;font-size:clamp(12px,3.4vw,14px);
              letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 12px #000}
   .dots{display:flex;gap:10px;justify-content:center;margin-top:4px}
@@ -91,14 +119,29 @@
   .arr{display:none}
 
   .cls{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(26px,7vw,34px) 18px;text-align:center}
+  .cls figure{margin:0}
   .cls img{width:100%;max-width:132px;aspect-ratio:1;object-fit:cover;border-radius:50%;
-           border:1px solid var(--line);margin:0 auto 12px;display:block}
+           border:1px solid var(--line);margin:0 auto 12px;display:block;
+           filter:grayscale(.18) brightness(.93);
+           transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .4s,filter .4s,box-shadow .4s}
+  .cls figure:hover img,.cls figure:focus-within img{
+           transform:translateY(-5px) scale(1.05);border-color:var(--amber);filter:none;
+           box-shadow:0 10px 30px rgba(232,163,61,.18)}
   .cls figcaption{font-size:clamp(13px,3.6vw,15px)}
   .cls em{display:block;font-size:11px;color:var(--dim);font-style:normal;letter-spacing:.08em;margin-top:2px}
 
   footer{padding:var(--gap) 0 clamp(56px,14vw,96px);text-align:center;color:var(--dim);
-         font-size:13px;border-top:1px solid var(--line)}
+         font-size:13px;position:relative}
+  footer::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:min(100% - var(--pad)*2,1040px);height:1px;
+    background:linear-gradient(to right,transparent,var(--line) 22%,var(--line) 78%,transparent)}
   footer p{margin:0 0 10px}
+  footer .cr{color:#6f6a60}
+
+  /* ---- поява при прокрутці ---- */
+  .js .rv{opacity:0;transform:translateY(20px);
+      transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.3,1)}
+  .js .rv.in{opacity:1;transform:none}
 
   @media (min-width:560px){ :root{--pad:24px} .cls{grid-template-columns:repeat(3,1fr)} }
   @media (min-width:860px){
@@ -112,56 +155,78 @@
     .arr:hover{background:#1b1e26;border-color:var(--amber)}
     .arr.l{left:-8px} .arr.r{right:-8px}
   }
-  @media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important;transition:none!important} }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+    .rv{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
 <main>
-<header class="wrap">
-  <div class="kanji" aria-hidden="true">百鬼</div>
-  <h1>Hyakki</h1>
-  <p class="lede">Ніч, що мала минути до ранку, стоїть над долиною третій день.</p>
-  <p class="lede-en" lang="en">The night that should have passed by morning has stood over the valley for three days.</p>
-  <nav class="stores" aria-label="Магазини застосунків">
-    <a class="store" href="#" aria-disabled="true"><span><small>Завантажити в</small><b>Google Play</b></span> <i class="soon">скоро</i></a>
-    <a class="store" href="#" aria-disabled="true"><span><small>Завантажити в</small><b>App Store</b></span> <i class="soon">скоро</i></a>
-  </nav>
+<header>
+  <div class="hero">
+    <picture>
+      <source media="(max-width:700px)" srcset="img/hero_sm.webp" width="960" height="412">
+      <img src="img/hero.webp" width="1920" height="825" fetchpriority="high" decoding="async"
+           alt="Самурай під ториями дивиться на ходу духів із ліхтарями в нічних горах">
+    </picture>
+  </div>
+  <div class="wrap">
+    <div class="kanji" aria-hidden="true">百鬼</div>
+    <h1>Hyakki</h1>
+    <p class="lede">Ніч, що мала минути до ранку, стоїть над долиною третій день.</p>
+    <p class="lede-en" lang="en">The night that should have passed by morning has stood over the valley for three days.</p>
+    <div class="stores">
+      <span class="store"><small>Завантажити в</small><b>Google Play</b></span>
+      <span class="store"><small>Завантажити в</small><b>App Store</b></span>
+    </div>
+    <p class="soonline">Незабаром</p>
+  </div>
 </header>
 
-<section class="wrap" aria-labelledby="loc">
-  <h2 id="loc">Три місцевості</h2>
+<section class="wrap rv" aria-labelledby="loc">
+  <h2 id="loc">Місцевості</h2>
   <div class="car">
     <button class="arr l" type="button" aria-label="Попередня">&#10094;</button>
     <button class="arr r" type="button" aria-label="Наступна">&#10095;</button>
     <div class="shots" id="shots">
-      <figure class="shot"><img src="img/loc_grove.jpg" width="1200" height="553" alt="Тихий гай: село серед дерев уночі" loading="eager" decoding="async"><span>Тихий гай</span></figure>
-      <figure class="shot"><img src="img/loc_forest.jpg" width="1200" height="553" alt="Ліс зі святилищем" loading="lazy" decoding="async"><span>Ліс</span></figure>
-      <figure class="shot"><img src="img/loc_mount.jpg" width="1200" height="584" alt="Гірський перевал під місяцем" loading="lazy" decoding="async"><span>Перевал</span></figure>
+      <figure class="shot"><img src="img/loc_grove.webp" width="1200" height="553" alt="Тихий гай: тория над стежкою серед кленів" loading="lazy" decoding="async"><span>Тихий гай</span></figure>
+      <figure class="shot"><img src="img/loc_forest.webp" width="1200" height="553" alt="Ліс окамі: святилище біля лісової дороги" loading="lazy" decoding="async"><span>Ліс окамі</span></figure>
     </div>
   </div>
-  <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  <div class="dots" id="dots"><i class="on"></i><i></i></div>
 </section>
 
-<section class="wrap" aria-labelledby="cls">
+<section class="wrap rv" aria-labelledby="cls">
   <h2 id="cls">Шість шляхів</h2>
   <div class="cls">
-    <figure><img src="img/cls_warrior.webp" width="192" height="192" alt="Самурай" loading="lazy"><figcaption>Самурай<em lang="en">Samurai</em></figcaption></figure>
-    <figure><img src="img/cls_assassin.webp" width="192" height="192" alt="Ніндзя" loading="lazy"><figcaption>Ніндзя<em lang="en">Ninja</em></figcaption></figure>
-    <figure><img src="img/cls_archer.webp" width="192" height="192" alt="Лучник кюдо" loading="lazy"><figcaption>Лучник кюдо<em lang="en">Kyudo</em></figcaption></figure>
-    <figure><img src="img/cls_mage.webp" width="192" height="192" alt="Оммьоджі" loading="lazy"><figcaption>Оммьоджі<em lang="en">Onmyoji</em></figcaption></figure>
-    <figure><img src="img/cls_nuker.webp" width="192" height="192" alt="Ямабусі" loading="lazy"><figcaption>Ямабусі<em lang="en">Yamabushi</em></figcaption></figure>
-    <figure><img src="img/cls_bard.webp" width="192" height="192" alt="Міко" loading="lazy"><figcaption>Міко<em lang="en">Miko</em></figcaption></figure>
+    <figure><img src="img/cls_warrior.webp" width="192" height="192" alt="Самурай" loading="lazy" decoding="async"><figcaption>Самурай<em lang="en">Samurai</em></figcaption></figure>
+    <figure><img src="img/cls_assassin.webp" width="192" height="192" alt="Ніндзя" loading="lazy" decoding="async"><figcaption>Ніндзя<em lang="en">Ninja</em></figcaption></figure>
+    <figure><img src="img/cls_archer.webp" width="192" height="192" alt="Лучник кюдо" loading="lazy" decoding="async"><figcaption>Лучник кюдо<em lang="en">Kyudo</em></figcaption></figure>
+    <figure><img src="img/cls_mage.webp" width="192" height="192" alt="Оммьоджі" loading="lazy" decoding="async"><figcaption>Оммьоджі<em lang="en">Onmyoji</em></figcaption></figure>
+    <figure><img src="img/cls_nuker.webp" width="192" height="192" alt="Ямабусі" loading="lazy" decoding="async"><figcaption>Ямабусі<em lang="en">Yamabushi</em></figcaption></figure>
+    <figure><img src="img/cls_bard.webp" width="192" height="192" alt="Міко" loading="lazy" decoding="async"><figcaption>Міко<em lang="en">Miko</em></figcaption></figure>
   </div>
 </section>
 </main>
 
-<footer class="wrap">
+<footer class="wrap rv">
   <p>Раз на рік, найкоротшої ночі, старою дорогою проходить сто духів.</p>
-  <p style="opacity:.6">© 2026 Hyakki</p>
+  <p class="cr">© 2026 Hyakki</p>
 </footer>
 
 <script>
 (function(){
+  /* поява секцій */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } })
+    },{rootMargin:'0px 0px -12% 0px'});
+    rv.forEach(function(n){ io.observe(n) });
+  } else rv.forEach(function(n){ n.classList.add('in') });
+
+  /* карусель */
   var box=document.getElementById('shots'); if(!box) return;
   var dots=[].slice.call(document.querySelectorAll('#dots i'));
   var cards=[].slice.call(box.querySelectorAll('.shot'));
